@@ -1,7 +1,7 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-import { getAuth, GoogleAuthProvider, GithubAuthProvider } from "firebase/auth";
+// import { getAuth, GoogleAuthProvider, GithubAuthProvider } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -9,7 +9,7 @@ import { getAuth, GoogleAuthProvider, GithubAuthProvider } from "firebase/auth";
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAi1ci3Uh9BENAe_Q_VZM7qR3S0oU-iWwM",
-  authDomain: "gotopper-8e936.firebaseapp.com",
+  authDomain: "mukesh045.github.io/gotopper",
   projectId: "gotopper-8e936",
   storageBucket: "gotopper-8e936.firebasestorage.app",
   messagingSenderId: "815539481564",
@@ -19,11 +19,10 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
-const githubProvider = new GithubAuthProvider();
+// const githubProvider = new GithubAuthProvider();
 
 // Enable Google and GitHub sign-in in Firebase Console Authentication > Sign-in method
 
-export { auth, googleProvider, githubProvider };
+export { auth, googleProvider, signInWithPhoneNumber };

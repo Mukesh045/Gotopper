@@ -7,7 +7,7 @@ const SignIn = ({ onSignInSuccess }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
-  const { login, signInWithGoogle, signInWithGitHub } = useAuth();
+  const { login, signInWithGoogle } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -85,9 +85,7 @@ const SignIn = ({ onSignInSuccess }) => {
       <button className="btn btn-outline-danger w-100 mb-2" onClick={() => handleSocialLogin(signInWithGoogle)}>
         <i className="bi bi-google me-2"></i>Sign in with Google
       </button>
-      <button className="btn btn-outline-dark w-100" onClick={() => handleSocialLogin(signInWithGitHub)}>
-        <i className="bi bi-github me-2"></i>Sign in with GitHub
-      </button>
+     
     </div>
   );
 };

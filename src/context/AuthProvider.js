@@ -7,7 +7,7 @@ import {
   signInWithPopup,
   updateProfile,
 } from 'firebase/auth';
-import { auth, googleProvider, githubProvider } from './Firebase.js';
+import { auth, googleProvider } from './Firebase.js';
 import { AuthContext } from './AuthContext.js';
 
 const ADMIN_EMAIL = 'admin@gotopper.com';
@@ -34,8 +34,15 @@ export const AuthProvider = ({ children }) => {
     return signInWithPopup(auth, googleProvider);
   };
 
-  const signInWithGitHub = () => {
-    return signInWithPopup(auth, githubProvider);
+  // const signInWithGitHub = () => {
+  //   return signInWithPopup(auth, githubProvider);
+  // };
+
+  const signInWithPhone = (phoneNumber) => {
+    const recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
+      size: 'invisible',
+    }, auth);
+    return signInWithPhoneNumber(auth, phoneNumber, recaptchaVerifier);
   };
 
   const updateUserProfile = (profile) => {
@@ -59,7 +66,8 @@ export const AuthProvider = ({ children }) => {
       updateUserProfile,
       logout,
       signInWithGoogle,
-      signInWithGitHub,
+      // signInWithGitHub,
+      signInWithPhone,
       isAdmin,
     }),
     [user, loading, isAdmin]

@@ -19,11 +19,11 @@ code {
 
 @keyframes blink-border {
   0%, 50% {
-    border-color: blue !important;
-    box-shadow: 0 0 5px blue;
+    border-color: rgb(173, 173, 230) !important;
+    box-shadow: 0 0 5px rgb(184, 184, 231);
   }
   51%, 100% {
-    border-color: #0d6efd !important;
+    border-color: #b1c7e8 !important;
     box-shadow: none;
   }
 }
