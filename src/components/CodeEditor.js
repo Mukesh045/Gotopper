@@ -151,8 +151,8 @@ const CodeEditor = ({ language, initialCode }) => {
     // Check if we're on GitHub Pages
     if (window.location.hostname.includes('github.io')) {
       if (language === 'java' || language === 'python') {
-        // On GitHub Pages, show message that backend is required
-        setOutput('Backend server required for Java/Python execution. Please run locally with npm start to use the code editor.');
+        // On GitHub Pages, use cloud execution for Java/Python
+        await runCodeCloud();
       } else {
         runCodeLocally();
       }
